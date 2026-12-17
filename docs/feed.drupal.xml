@@ -4,8 +4,19 @@
         <title>Drupal related articles from Evgenii Nikitin</title>
         <description>Planet Drupal feed</description>
         <link>https://www.enik.pro</link>
-        <lastBuildDate>Mon, 19 Aug 2024 13:00:00 +0300</lastBuildDate>
+        <lastBuildDate>Mon, 07 Dec 2026 13:00:00 +0300</lastBuildDate>
         
+        
+        <item>
+            <title>Agentic development in Drupal</title>
+            
+            <description>&lt;p&gt;With the arrival of AI tools, software development, Drupal development included, has changed. I also started vibe coding, and over time it grew into the process I describe in this article. Instead of controlling the AI at every step and telling it what to do, the whole process is now formalized. I estimate the gain from this process at no less than 50% of my time compared to plain vibe coding.&lt;/p&gt;
+</description>
+            
+            <pubDate>Mon, 07 Dec 2026 13:00:00 +0300</pubDate>
+            <link>https://www.enik.pro/drupal/ai/2026/12/07/agentic-development-skill.html</link>
+            <guid isPermaLink="true">https://www.enik.pro/drupal/ai/2026/12/07/agentic-development-skill.html</guid>
+        </item>
         
         <item>
             <title>Using Acquia CLI instead of BLT for deployment to Acquia Cloud</title>
@@ -104,17 +115,6 @@
             <pubDate>Tue, 31 Mar 2020 09:00:00 +0300</pubDate>
             <link>https://www.enik.pro/drupal/memsql/2020/03/31/memsql-presentation.html</link>
             <guid isPermaLink="true">https://www.enik.pro/drupal/memsql/2020/03/31/memsql-presentation.html</guid>
-        </item>
-        
-        <item>
-            <title>Integration MemSQL and Drupal.</title>
-            
-            <description>&lt;p&gt;If you don’t know what DBMS MemSQL is you can read the article with &lt;a href=&quot;/memsql/2020/02/09/memsql-overview.html&quot;&gt;MemSQL overview&lt;/a&gt;. Difference in performance with MySQL and for what applications MemSQL is suitable is described in the &lt;a href=&quot;/memsql/2020/02/29/memsql-mysql-performance-comparison.html&quot;&gt;“MySQL and MemSQL performance comparison.”&lt;/a&gt;. In this article I describe how to integrate MemSQL with Drupal.&lt;/p&gt;
-</description>
-            
-            <pubDate>Mon, 16 Mar 2020 13:00:00 +0300</pubDate>
-            <link>https://www.enik.pro/drupal/memsql/2020/03/16/memsql-drupal-integration.html</link>
-            <guid isPermaLink="true">https://www.enik.pro/drupal/memsql/2020/03/16/memsql-drupal-integration.html</guid>
         </item>
         
     </channel>

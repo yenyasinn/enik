@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link href="https://fonts.googleapis.com/css?family=Merriweather:300|Raleway:400,700" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<link rel="canonical" href="https://www.enik.pro/drupal/ai/2026/12/07/agentic-development-skill.html" />
+<meta property="og:url" content="https://www.enik.pro/drupal/ai/2026/12/07/agentic-development-skill.html" />
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-2607843-20"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'UA-2607843-20');
+</script>
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Agentic development in Drupal</title>
+<meta name="generator" content="Jekyll v4.3.3" />
+<meta property="og:title" content="Agentic development in Drupal" />
+<meta name="author" content="Evgenii Nikitin" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="With the arrival of AI tools, software development, Drupal development included, has changed. I also started vibe coding, and over time it grew into the process I describe in this article. Instead of controlling the AI at every step and telling it what to do, the whole process is now formalized. I estimate the gain from this process at no less than 50% of my time compared to plain vibe coding." />
+<meta property="og:description" content="With the arrival of AI tools, software development, Drupal development included, has changed. I also started vibe coding, and over time it grew into the process I describe in this article. Instead of controlling the AI at every step and telling it what to do, the whole process is now formalized. I estimate the gain from this process at no less than 50% of my time compared to plain vibe coding." />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-07T13:00:00+03:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Agentic development in Drupal" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Evgenii Nikitin"},"dateModified":"2026-12-07T13:00:00+03:00","datePublished":"2026-12-07T13:00:00+03:00","description":"With the arrival of AI tools, software development, Drupal development included, has changed. I also started vibe coding, and over time it grew into the process I describe in this article. Instead of controlling the AI at every step and telling it what to do, the whole process is now formalized. I estimate the gain from this process at no less than 50% of my time compared to plain vibe coding.","headline":"Agentic development in Drupal","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.enik.pro/drupal/ai/2026/12/07/agentic-development-skill.html"},"url":"https://www.enik.pro/drupal/ai/2026/12/07/agentic-development-skill.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+<body>
+	<main class="container">
+		<section class="about">
+			<a href="/" title="Main page"><img src="/assets/portfolio_white.png" alt="Evgenii Nikitin"/></a>
+			<a href="/about" title="About Evgenii Nikitin" class="name">Evgenii Nikitin</a>
+			<p class="tagline"></p>
+			<ul class="social">
+				<a href="https://www.linkedin.com/in/nikitinevgeny" target="_blank"><li><i class="icon-linkedin-squared"></i></li></a>
+				<a href="https://www.drupal.org/u/sinn" target="_blank"><li><i class="icon-drupal"></i></li></a>
+			</ul>
+
+			<p>
+			  <a href="/ru/drupal/ai/2026/12/07/agentic-development-skill.html" title="Русский">Русский</a>
+			  <a href="/drupal/ai/2026/12/07/agentic-development-skill.html" title="English">English</a>
+			</p>
+		</section>
+		<section class="content">
+			<div class="post-container">
+	<h1>Agentic development in Drupal</h1>
+
+	<div class="post-meta">
+		<ul class="post-categories"><li>Drupal</li><li>ai</li></ul>
+		<div class="post-date"><i class="icon-calendar"></i>Dec 7, 2026</div>
+	</div>
+	<div class="post">
+		<p>With the arrival of AI tools, software development, Drupal development included, has changed. I also started vibe coding, and over time it grew into the process I describe in this article. Instead of controlling the AI at every step and telling it what to do, the whole process is now formalized. I estimate the gain from this process at no less than 50% of my time compared to plain vibe coding.</p>
+
+<p>Work on a task usually consists of several stages:</p>
+<ul>
+  <li>Analysis
+    <ul>
+      <li>Reading the task.</li>
+      <li>Planning the implementation.</li>
+    </ul>
+  </li>
+  <li>Implementation
+    <ul>
+      <li>The implementation itself.</li>
+      <li>Writing and debugging tests.</li>
+    </ul>
+  </li>
+  <li>Debugging
+    <ul>
+      <li>Reviewing the result.</li>
+      <li>Fixing review findings.</li>
+      <li>Checking the code against coding standards.</li>
+    </ul>
+  </li>
+  <li>Acceptance
+    <ul>
+      <li>Manual and automated testing.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>All of these stages can be automated.</p>
+
+<p>In my work I use:</p>
+<ul>
+  <li>Claude Code - the AI agent.</li>
+  <li>GitLab.</li>
+  <li>GitLab MCP - for the agent to work with GitLab: reading the task, moving the task to the right status, creating a merge request. For GitHub, <code class="language-plaintext highlighter-rouge">gh</code> is used instead.</li>
+  <li>PHPUnit - for backend testing.</li>
+</ul>
+
+<p>I packaged the whole process into the <a href="https://github.com/yenyasinn/taskflow">taskflow</a> plugin: the <code class="language-plaintext highlighter-rouge">develop</code> skill, three subagents and code quality hooks. Although I use Claude Code in my work, the plugin also works in Codex and Kimi Code (experimental for now), and the process itself can be quickly adapted to any other agent. In this article I describe skills and agents. I assume you know how they work.</p>
+
+<p>Plugin repository: <a href="https://github.com/yenyasinn/taskflow">https://github.com/yenyasinn/taskflow</a></p>
+
+<p>Although the examples in this article come from Drupal, the plugin itself is tied neither to Drupal nor to PHP: it works with any project and any programming language. Everything that depends on the project and the stack - test and linter commands, rules, stack profiles - is set in the repository settings. The human language is up to you as well: the skill talks to the user in their language, and project rules can be written in any language.</p>
+
+<p>Installation in Claude Code:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>claude plugin marketplace add &lt;path to the taskflow repository&gt;
+claude plugin <span class="nb">install </span>taskflow@yenyasinn <span class="nt">--scope</span> user
+</code></pre></div></div>
+
+<p>Usage:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/taskflow:init                  # once per project
+/taskflow:develop 1234          # task number, a link to it or a text description
+</code></pre></div></div>
+
+<p>Each agent can also be run on its own, without the full cycle. This is handy when part of the task was already done by hand, or when you just want a fresh look at a branch:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/taskflow:plan 1234                       # draft a plan
+/taskflow:plan review .claude/plans/x.md  # independent review of a finished plan
+/taskflow:review-code                     # review the branch against its parent
+/taskflow:review-code light src/Foo.php   # lighter model, only these files
+/taskflow:write-tests                     # tests for the current changes
+</code></pre></div></div>
+
+<h2 id="project-settings">Project settings</h2>
+
+<p>The plugin itself knows nothing about the project. Everything project-specific comes from files in the repository that <code class="language-plaintext highlighter-rouge">/taskflow:init</code> creates:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">.claude/taskflow.json</code> - the tracker and status labels, the parent branch, branch, commit and MR formats, the plan approval mode, test and linter commands, and where the project rules are;</li>
+  <li>project rules by role (usually <code class="language-plaintext highlighter-rouge">.claude/taskflow/*.md</code>) - what to take into account in the plan, how to write code, project review items, test conventions, reminders after the MR. They are written in natural language, in any language.</li>
+</ul>
+
+<p>Besides that, agents read the project’s <code class="language-plaintext highlighter-rouge">CLAUDE.md</code> and stack profiles. For Drupal, the plugin has <code class="language-plaintext highlighter-rouge">references/stacks/drupal.md</code>: OOP hooks, autowiring, translations, caching, update hooks, choosing the test type. The stack is detected automatically from <code class="language-plaintext highlighter-rouge">composer.json</code>, <code class="language-plaintext highlighter-rouge">package.json</code> and so on, and a project can have several stacks.</p>
+
+<p>The skill also works without settings: the tracker and project are detected from <code class="language-plaintext highlighter-rouge">origin</code>, the parent branch from <code class="language-plaintext highlighter-rouge">origin/HEAD</code>, task statuses are not changed, and linter checks are off. How to add your own rules is described in “Extending for a project” below.</p>
+
+<h2 id="workflow">Workflow</h2>
+
+<p>The <code class="language-plaintext highlighter-rouge">develop</code> skill describes 9 steps: project settings, getting the task, creating a branch, the plan, implementation, tests, running tests and linters, review, commit and MR. It starts with the phrase “Do NOT skip steps and do NOT change their order”, because the model likes to cut corners, and we need the plan to be approved before any code is written and the review to happen after the tests.</p>
+
+<p>The branch is created before the plan, from a fresh parent branch, so that the plan is built on the code the implementation will start from. The parent branch is stored in <code class="language-plaintext highlighter-rouge">git config branch.&lt;branch&gt;.parentBranch</code>, and the fork point (<code class="language-plaintext highlighter-rouge">git merge-base</code>) is later used for the diff in tests and review.</p>
+
+<p><img src="/assets/content/2026-11-07-agentic-development-skill/develop_workflow_en.svg" alt="develop skill workflow" /></p>
+
+<p>On the left are the skill steps performed by the main agent, on the right in blue are the subagents. The arrows show what the main agent passes to a subagent and what it gets back.</p>
+
+<h3 id="plan">Plan</h3>
+
+<p>The first thing for any task, regardless of size, is the <code class="language-plaintext highlighter-rouge">plan-architect</code> subagent. It reads the documentation, studies the code and saves the plan to <code class="language-plaintext highlighter-rouge">.claude/plans/</code>. Then it does exactly three self-check rounds and records them in a log at the end of the plan. This is done in a separate agent so as not to clutter the context of the main thread.</p>
+
+<p>The main agent checks the formal parts of the plan: the status, the “requirement → step” table and the log with three rounds. If there is no log, the plan is drafted again - rounds cannot be added after the fact.</p>
+
+<p>For non-trivial tasks (DB schema, data migrations, payments, access rights, shared code that many places depend on) an independent plan review is run. The reviewer gets only the task and the path to the plan, without the author’s opinion, and runs on <code class="language-plaintext highlighter-rouge">sonnet</code> - checking the facts and completeness of a finished plan does not need an expensive model. <code class="language-plaintext highlighter-rouge">plan-architect</code> fixes the findings, and the re-check is done by the same reviewer: it does not need to read the code again. There are no more than two review rounds. For simple tasks this stage is skipped; three self-check rounds are enough there.</p>
+
+<p>A subagent cannot talk to the user, so its prompt says “do not ask questions”. Everything that needs a human decision goes into a list of open questions with options. The main agent asks all the questions in <strong>one</strong> <code class="language-plaintext highlighter-rouge">AskUserQuestion</code> call: whether the user agrees with the plan and what to choose for the open questions. It no longer asks about tests and task status: the test decision is made by the rules and shown in one line of the plan summary, and the status changes automatically.</p>
+
+<p>Whether to ask at all is set by the <code class="language-plaintext highlighter-rouge">planApproval</code> key: <code class="language-plaintext highlighter-rouge">always</code> (default), <code class="language-plaintext highlighter-rouge">on-questions</code> - only if there are open questions or review findings, <code class="language-plaintext highlighter-rouge">never</code> - the agent picks the recommended option itself and records the decisions in the plan and the MR description. With <code class="language-plaintext highlighter-rouge">on-questions</code> and <code class="language-plaintext highlighter-rouge">never</code>, a task from the tracker reaches an MR without a single question to the user.</p>
+
+<h3 id="implementation">Implementation</h3>
+
+<p>The main agent does the implementation - it needs the context of the plan and the conversation. Before starting, it reads the project’s <code class="language-plaintext highlighter-rouge">general</code> and <code class="language-plaintext highlighter-rouge">implementation</code> rules and the Implementation section of the stack profile. Commits are forbidden at this step.</p>
+
+<h2 id="why-a-separate-agent-does-the-review">Why a separate agent does the review</h2>
+
+<p>It would seem that the agent wrote the code, so let it check it too. But there are nuances.</p>
+
+<p>First, by the time of the review the main agent has gone through planning, implementation and debugging. It knows what it meant to write and reads the code with the author’s eyes, seeing the intent rather than the result. The reviewer starts from a clean slate: all it has is the task, the plan and <code class="language-plaintext highlighter-rouge">git diff</code>.</p>
+
+<p>Second, a review means reading the changed files in full and finding every place where the changed methods are called. That is tens of thousands of tokens the main conversation does not need. The subagent does all the work on its side and returns a compact report.</p>
+
+<p>Third, the reviewer has a long checklist: from the stack profile (OOP hooks with <code class="language-plaintext highlighter-rouge">#[Hook]</code> instead of procedural ones, autowiring, translations via <code class="language-plaintext highlighter-rouge">TranslatableMarkup</code>) and from the project’s <code class="language-plaintext highlighter-rouge">general</code> and <code class="language-plaintext highlighter-rouge">code-reviewer</code> rules (for us, for example, translations as <code class="language-plaintext highlighter-rouge">msgid</code>/<code class="language-plaintext highlighter-rouge">msgstr</code> pairs and static log text instead of string concatenation). There is no point in keeping all of this in the main agent during implementation.</p>
+
+<p>And finally, the reviewer’s prompt has rules that reduce false positives. It must read the whole file, not just the diff. The reviewer remembers the project’s known false positives in its memory (<code class="language-plaintext highlighter-rouge">memory: local</code>) and no longer reports them.</p>
+
+<p>The reviewer runs on <code class="language-plaintext highlighter-rouge">opus</code>, because this is not the place to save. The exception is small changes (up to ~100 lines and no more than three files, without DB schema, payments, access rights, security, cache or shared code): for them <code class="language-plaintext highlighter-rouge">sonnet</code> and one round are enough.</p>
+
+<p>After the fixes, the review repeats until no critical findings or warnings remain. A repeat round does not start from scratch: the skill continues the same agent via <code class="language-plaintext highlighter-rouge">SendMessage</code>. The reviewer has already read the code and its context is cached, so a round costs noticeably less than a cold start. The agent is told what was fixed for each finding, and it re-checks the whole set of changes, not just the fixes. To keep the loop from becoming endless, there are no more than three runs. If findings remain, they are passed to the user.</p>
+
+<h2 id="writing-tests-in-a-separate-subagent">Writing tests in a separate subagent</h2>
+
+<p>The same reasons apply here, plus one more: a test written by the author of the code in the same conversation confirms the author’s understanding of the task. If the agent misunderstood a requirement, it will write the test for its own understanding, and the test will be green. The test agent gets the issue number, the path to the plan, <code class="language-plaintext highlighter-rouge">git diff &lt;base&gt;</code> and, separately, the list of the task’s new files (untracked files do not show up in the diff), and decides by itself what to cover. The agent does not see the conversation, so the main agent adds the decisions made during the task to the prompt and asks it to list discrepancies between the code and the intended behavior.</p>
+
+<p>The user is not asked about tests. Tests are always written when logic changes, and always for a bug fix. They are skipped only if the change has no logic: a template, styles, translations, configuration, documentation.</p>
+
+<p>The second reason is that tests require knowing the conventions. The <code class="language-plaintext highlighter-rouge">test-writer</code> agent must read the document from <code class="language-plaintext highlighter-rouge">docs.tests</code> (for us, <code class="language-plaintext highlighter-rouge">docs/phpunit-test.md</code>), which says to pick the lightest test type (Unit over Kernel, Kernel over Functional), to group Kernel scenarios into 1-3 methods because each such test is expensive, that DataProviders must be static, and so on. General Drupal rules are also in the stack profile. The agent designs the list of test methods before writing code.</p>
+
+<p>Writing tests from a finished plan and diff only needs <code class="language-plaintext highlighter-rouge">sonnet</code>, so that is what the agent runs on. Small test edits (changing expected values, a couple of lines in an existing test) the main agent does itself: on every call the subagent reads the documentation and code again, which is too much for such edits.</p>
+
+<p>Once the tests are written, the main agent runs them itself with the command from <code class="language-plaintext highlighter-rouge">tests.command</code>: first the new ones, then the existing tests of the affected modules. If a test unrelated to the task fails and is also red on the parent branch, it does not need to be fixed in this task - mentioning it in the report is enough. If the tests could not be run, the agent must say so rather than invent a result.</p>
+
+<h2 id="code-quality-checks-and-hooks">Code quality checks and hooks</h2>
+
+<p>PHPCS and PHPStan checks are run by the plugin’s hooks. Hooks are executed by Claude Code itself, not by the model, so they cannot be “forgotten”. And running coding standards checks in hooks rather than in the agent saves tokens: the model only sees the result, and on success it is a single line.</p>
+
+<p>The hooks are enabled only in repositories whose <code class="language-plaintext highlighter-rouge">.claude/taskflow.json</code> has a <code class="language-plaintext highlighter-rouge">quality</code> section; elsewhere they do nothing:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"quality"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"runner"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auto"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"include"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"web/modules/custom/*"</span><span class="p">,</span><span class="w"> </span><span class="s2">"web/themes/custom/*"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"extensions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"php"</span><span class="p">,</span><span class="w"> </span><span class="s2">"module"</span><span class="p">,</span><span class="w"> </span><span class="s2">"inc"</span><span class="p">,</span><span class="w"> </span><span class="s2">"install"</span><span class="p">,</span><span class="w"> </span><span class="s2">"theme"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"fix"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"./vendor/bin/phpcbf"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--standard=./config/phpcs.xml"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--no-colors"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"lint"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"./vendor/bin/phpcs"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--standard=./config/phpcs.xml"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--no-colors"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"analyze"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"./vendor/bin/phpstan"</span><span class="p">,</span><span class="w"> </span><span class="s2">"analyze"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--configuration=config/phpstan.neon"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--no-progress"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--no-ansi"</span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">fix</code> - auto-fix (phpcbf), runs after each file edit;</li>
+  <li><code class="language-plaintext highlighter-rouge">lint</code> - style check (PHPCS), after each edit and before the end of the reply;</li>
+  <li><code class="language-plaintext highlighter-rouge">analyze</code> - static analysis (PHPStan), before the end of the reply. It is too slow to run after every edit;</li>
+  <li><code class="language-plaintext highlighter-rouge">include</code>, <code class="language-plaintext highlighter-rouge">exclude</code>, <code class="language-plaintext highlighter-rouge">extensions</code> - which files to check. These are bash <code class="language-plaintext highlighter-rouge">case</code> patterns, so <code class="language-plaintext highlighter-rouge">*</code> also matches <code class="language-plaintext highlighter-rouge">/</code>: <code class="language-plaintext highlighter-rouge">web/modules/*</code> also covers <code class="language-plaintext highlighter-rouge">web/modules/contrib/...</code>. <code class="language-plaintext highlighter-rouge">vendor</code> and <code class="language-plaintext highlighter-rouge">node_modules</code> are excluded by default;</li>
+  <li><code class="language-plaintext highlighter-rouge">runner</code> - where to run the commands. With <code class="language-plaintext highlighter-rouge">auto</code> they run via <code class="language-plaintext highlighter-rouge">ddev exec</code> if the repository has <code class="language-plaintext highlighter-rouge">.ddev/</code> and the project is running, otherwise directly. <code class="language-plaintext highlighter-rouge">ddev</code> - only via DDEV, <code class="language-plaintext highlighter-rouge">local</code> - always directly.</li>
+</ul>
+
+<p>In the plugin these are two hooks from <code class="language-plaintext highlighter-rouge">hooks/hooks.json</code>: <code class="language-plaintext highlighter-rouge">PostToolUse</code> on <code class="language-plaintext highlighter-rouge">Edit|Write|MultiEdit</code> checks the file that was just changed, and <code class="language-plaintext highlighter-rouge">Stop</code>, before the end of the reply, checks all files the session changed. If there are errors, the hook returns them to the agent, and it has to fix them. <code class="language-plaintext highlighter-rouge">Stop</code> does not touch the developer’s permanent uncommitted changes - only what the agent changed is checked. If the project already has its own linter hooks in <code class="language-plaintext highlighter-rouge">.claude/settings.json</code>, keep only one of them, otherwise every edit will be checked twice.</p>
+
+<h3 id="custom-checks">Custom checks</h3>
+
+<p>Besides the linter and the analyzer, a project usually has something else worth checking automatically. That is what <code class="language-plaintext highlighter-rouge">quality.checks</code> is for: a list of checks, each with its own file filters. For example, spelling in code and docs, Twig template style and a translation validator over the whole project:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nl">"checks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+  </span><span class="p">{</span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spelling"</span><span class="p">,</span><span class="w"> </span><span class="nl">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node_modules/.bin/cspell --no-progress --no-summary --no-must-find-files"</span><span class="p">,</span><span class="w">
+   </span><span class="nl">"include"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"web/modules/custom/*"</span><span class="p">,</span><span class="w"> </span><span class="s2">"docs/*"</span><span class="p">]},</span><span class="w">
+  </span><span class="p">{</span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"twig"</span><span class="p">,</span><span class="w"> </span><span class="nl">"command"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"./vendor/bin/twig-cs-fixer"</span><span class="p">,</span><span class="w"> </span><span class="s2">"lint"</span><span class="p">],</span><span class="w">
+   </span><span class="nl">"include"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"web/themes/custom/*"</span><span class="p">],</span><span class="w"> </span><span class="nl">"extensions"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"html.twig"</span><span class="p">]},</span><span class="w">
+  </span><span class="p">{</span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"translations"</span><span class="p">,</span><span class="w"> </span><span class="nl">"command"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"php"</span><span class="p">,</span><span class="w"> </span><span class="s2">"scripts/translations-validate.php"</span><span class="p">],</span><span class="w">
+   </span><span class="nl">"include"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"web/modules/custom/*"</span><span class="p">,</span><span class="w"> </span><span class="s2">"translations/*"</span><span class="p">],</span><span class="w"> </span><span class="nl">"files"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span></code></pre></div></div>
+
+<p>A per-file check (the default) gets the matching files at the end of the command and runs after each edit. A command can also be a single string - then it runs via <code class="language-plaintext highlighter-rouge">bash -c</code>, <code class="language-plaintext highlighter-rouge">|</code> and <code class="language-plaintext highlighter-rouge">&amp;&amp;</code> work, and the files are substituted where <code class="language-plaintext highlighter-rouge">"$@"</code> is:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spelling"</span><span class="p">,</span><span class="w"> </span><span class="nl">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"set -o pipefail; cspell </span><span class="se">\"</span><span class="s2">$@</span><span class="se">\"</span><span class="s2"> | grep -v Warning"</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>A whole-project check (<code class="language-plaintext highlighter-rouge">files: false</code>) runs once before the end of the reply, and only if at least one of its files changed. It sees the whole working tree, including old violations and other people’s changes, so its failure is only reported and never blocks the agent. A slow per-file check can also be removed from the after-edit run with <code class="language-plaintext highlighter-rouge">onEdit: false</code>: the after-edit hook is limited to 60 seconds, the one before the reply to 300.</p>
+
+<p>Each check has its own filters and does not inherit them from <code class="language-plaintext highlighter-rouge">quality</code>. This is on purpose: spelling should be checked in <code class="language-plaintext highlighter-rouge">.md</code> files, PHPCS should not.</p>
+
+<h3 id="the-check-in-the-skill">The check in the skill</h3>
+
+<p>The <code class="language-plaintext highlighter-rouge">Stop</code> hook fires only at the end of a turn, which may already be after the push. So before the review and before the commit, the skill itself calls <code class="language-plaintext highlighter-rouge">hooks/quality-check.sh</code> with the task files - this is the main check, and the hooks are a safety net. The script can also be run by hand:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>bash &lt;path to taskflow&gt;/hooks/quality-check.sh web/modules/custom/foo/src/Foo.php
+</code></pre></div></div>
+
+<p>The exit code tells the agent what to do next: <code class="language-plaintext highlighter-rouge">0</code> - the check passed, <code class="language-plaintext highlighter-rouge">1</code> - there are violations, fix them and run again, <code class="language-plaintext highlighter-rouge">3</code> - a tool did not start (DDEV is stopped, <code class="language-plaintext highlighter-rouge">vendor</code> is not installed, the settings JSON is broken), <code class="language-plaintext highlighter-rouge">4</code> - only whole-project checks failed, and the errors may be outside the task files. With <code class="language-plaintext highlighter-rouge">3</code> the agent must say so in the report and not present the check as passed. With <code class="language-plaintext highlighter-rouge">4</code> it fixes only what belongs to the task.</p>
+
+<h3 id="loop-protection">Loop protection</h3>
+
+<p>A hook that blocks the agent easily turns into an endless loop: the agent tries again and again to fix what it cannot fix. So:</p>
+
+<ul>
+  <li>the <code class="language-plaintext highlighter-rouge">Stop</code> hook blocks again only if the files changed since the last check. If the agent changed nothing, the user gets a one-time message instead of a new block. A change to <code class="language-plaintext highlighter-rouge">.claude/taskflow.json</code> or the tools’ configs (<code class="language-plaintext highlighter-rouge">phpcs.xml</code>, <code class="language-plaintext highlighter-rouge">phpstan.neon</code>) triggers a re-check;</li>
+  <li>after three failed attempts in one turn, <code class="language-plaintext highlighter-rouge">Stop</code> lets the agent finish the reply;</li>
+  <li>if a tool is unavailable, the check reports that the files were not checked, but does not block the work;</li>
+  <li>in legacy code with many old violations, set <code class="language-plaintext highlighter-rouge">quality.fixScope: "new"</code>: then phpcbf fixes only new files and does not reformat an existing file entirely because of a one-line edit.</li>
+</ul>
+
+<p>In addition, the skill itself says that violations in lines the agent did not touch are not part of the task: it mentions them in the report and does not rewrite unrelated code.</p>
+
+<p>Each file is checked with the settings of the repository it lives in, so the hooks also work in a workspace folder with several repositories.</p>
+
+<h2 id="gitlab-mcp-or-cli">GitLab: MCP or CLI</h2>
+
+<p>The process talks to GitLab in three places: getting the issue, changing the status label and creating the MR. The labels are set in <code class="language-plaintext highlighter-rouge">tracker.statusLabels</code>: “in progress” is set after the plan is approved, “in review” after the MR is created. The agent needs API access for this, and there are two ways to give it.</p>
+
+<h3 id="gitlab-mcp">GitLab MCP</h3>
+
+<p>MCP is a protocol through which the agent calls external tools as typed functions. In the project’s <code class="language-plaintext highlighter-rouge">.mcp.json</code> we add a GitLab server:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"gitlab"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zereight-mcp-gitlab"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"env"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"GITLAB_API_URL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://gitlab.example.com/api/v4"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"GITLAB_PERSONAL_ACCESS_TOKEN"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;token&gt;"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"GITLAB_READ_ONLY_MODE"</span><span class="p">:</span><span class="w"> </span><span class="s2">"false"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Do not store the token in the repository - take it from an environment variable or add <code class="language-plaintext highlighter-rouge">.mcp.json</code> to <code class="language-plaintext highlighter-rouge">.gitignore</code>. If the agent only needs to read, enable <code class="language-plaintext highlighter-rouge">GITLAB_READ_ONLY_MODE</code>.</p>
+
+<h3 id="gitlab-cli">GitLab CLI</h3>
+
+<p>The alternative is the official <a href="https://gitlab.com/gitlab-org/cli">glab</a>. The agent calls it through Bash just like <code class="language-plaintext highlighter-rouge">git</code>.</p>
+
+<p>Which one to choose? If the team already has a shared <code class="language-plaintext highlighter-rouge">.mcp.json</code>, MCP is more convenient: calls are typed and there is no text output to parse. But tool descriptions take up context, although Claude Code partly mitigates this with lazy loading (see the <code class="language-plaintext highlighter-rouge">ENABLE_TOOL_SEARCH</code> option). The skill hardly depends on the choice - only getting the task, creating the MR and changing the status differ. In taskflow, GitLab is accessed via MCP and GitHub via <code class="language-plaintext highlighter-rouge">gh</code>.</p>
+
+<p>One GitLab MCP trap: <code class="language-plaintext highlighter-rouge">update_issue</code> with the <code class="language-plaintext highlighter-rouge">labels</code> parameter replaces the whole set of labels. So the skill takes the task’s current labels, replaces only the status label and passes the full set.</p>
+
+<h2 id="extending-for-a-project">Extending for a project</h2>
+
+<p>The overall process is the same for all projects, but each project has its own rules. To teach the agent the specifics of a project, you do not need to touch the plugin: all of it lives in the project repository.</p>
+
+<h3 id="rule-layers">Rule layers</h3>
+
+<p>Rules live in four layers; on a conflict, the upper one wins:</p>
+
+<ol>
+  <li>the project’s <code class="language-plaintext highlighter-rouge">CLAUDE.md</code> and the documents it imports;</li>
+  <li>project rules by role - the files from the <code class="language-plaintext highlighter-rouge">rules</code> key in <code class="language-plaintext highlighter-rouge">.claude/taskflow.json</code>;</li>
+  <li>project stack profiles - the files from <code class="language-plaintext highlighter-rouge">stackProfiles</code>;</li>
+  <li>the plugin’s stack profiles <code class="language-plaintext highlighter-rouge">references/stacks/&lt;stack&gt;.md</code>, selected by the <code class="language-plaintext highlighter-rouge">stack</code> key.</li>
+</ol>
+
+<p>For example, the plugin’s Drupal profile asks for dependencies to be injected via autowiring, while in our project controllers get them via <code class="language-plaintext highlighter-rouge">ContainerInjectionInterface::create()</code>. This project rule lives in <code class="language-plaintext highlighter-rouge">general.md</code> and wins over the plugin profile.</p>
+
+<h3 id="rules-by-role">Rules by role</h3>
+
+<p>Project rules are split into files, and each file is read only by the role that needs it. The agent does not spend tokens on other roles’ rules, and the file name makes it clear where a new rule goes. The files are listed in the <code class="language-plaintext highlighter-rouge">rules</code> key:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"rules"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"general"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">".claude/taskflow/general.md"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"plan-architect"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">".claude/taskflow/plan-architect.md"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"implementation"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">".claude/taskflow/implementation.md"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"code-reviewer"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">".claude/taskflow/code-reviewer.md"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"test-writer"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">".claude/taskflow/test-writer.md"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"plan-review"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">".claude/taskflow/plan-review.md"</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"after-mr"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">".claude/taskflow/after-mr.md"</span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>The keys are named after roles (subagent keys after the subagents), and the files after the keys. That way it is immediately clear who will follow a rule:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Read by</th>
+      <th>What to write</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">general</code></td>
+      <td>everyone</td>
+      <td>what matters in any task</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">plan-architect</code></td>
+      <td>the planning agent</td>
+      <td>what to take into account in the plan</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">implementation</code></td>
+      <td>the main agent during implementation</td>
+      <td>how to write code</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">code-reviewer</code></td>
+      <td>the reviewer</td>
+      <td>project checklist items</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">test-writer</code></td>
+      <td>the test agent</td>
+      <td>project test specifics</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">plan-review</code></td>
+      <td>the <code class="language-plaintext highlighter-rouge">develop</code> skill</td>
+      <td>when a plan needs an independent review</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">after-mr</code></td>
+      <td>the <code class="language-plaintext highlighter-rouge">develop</code> skill</td>
+      <td>what to remind about after the MR is created</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The main trap here is that a rule nobody reads silently has no effect. So the key is chosen by who has to follow the rule.</p>
+
+<p>Let’s look at examples from a real Drupal project.</p>
+
+<p><strong>General rules.</strong> We have several sites on one codebase with <code class="language-plaintext highlighter-rouge">config_split</code>. The agent does not know that and can easily change the template of one site and forget the others. Every role needs this rule, both in planning and in review:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># General</span>
+<span class="p">
+-</span> Several sites on a shared codebase, <span class="sb">`config_split`</span>. For each change, decide whether it
+  affects all sites; if so, check the templates and configuration of each one.
+<span class="p">-</span> Controllers get dependencies via <span class="sb">`ContainerInjectionInterface::create()`</span>, not as
+  autowired services.
+<span class="p">-</span> Translations are always a <span class="sb">`msgid`</span> + <span class="sb">`msgstr`</span> pair (<span class="sb">`docs/translations.md`</span>).
+</code></pre></div></div>
+
+<p><strong>A code rule that the reviewer checks.</strong> Our logs go to a log search system and are grouped by message text, so the text must be static and the values must go into the context. The rule is about writing code, so it goes into <code class="language-plaintext highlighter-rouge">implementation.md</code>, ideally with an example:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># Implementation</span>
+
+<span class="gu">## Logging</span>
+<span class="p">
+-</span> <span class="gs">**The message text is completely static.**</span> No <span class="sb">`@placeholder`</span>, interpolation or
+  <span class="sb">`sprintf()`</span> in the text.
+<span class="p">-</span> <span class="gs">**Variable values go in separate context fields**</span>, with keys without <span class="sb">`@`</span>.
+
+<span class="p">```</span><span class="nl">php
+</span><span class="c1">// WRONG</span>
+<span class="nv">$this</span><span class="o">-&gt;</span><span class="n">logger</span><span class="o">-&gt;</span><span class="nf">error</span><span class="p">(</span><span class="s1">'Payment @id was approved, but no handler is registered'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'@id'</span> <span class="o">=&gt;</span> <span class="nv">$payment</span><span class="o">-&gt;</span><span class="nf">id</span><span class="p">()]);</span>
+<span class="c1">// RIGHT</span>
+<span class="nv">$this</span><span class="o">-&gt;</span><span class="n">logger</span><span class="o">-&gt;</span><span class="nf">error</span><span class="p">(</span><span class="s1">'A payment was approved, but no handler is registered for it.'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'payment_id'</span> <span class="o">=&gt;</span> <span class="nv">$payment</span><span class="o">-&gt;</span><span class="nf">id</span><span class="p">()]);</span>
+<span class="p">```</span>
+</code></pre></div></div>
+
+<p>But the reviewer does not read <code class="language-plaintext highlighter-rouge">implementation.md</code>. For it to check this, one line with a reference and a severity in <code class="language-plaintext highlighter-rouge">code-reviewer.md</code> is enough:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># Code review</span>
+<span class="p">
+-</span> Check the rules of <span class="sb">`implementation.md`</span> in the diff. A log call where a value is pasted
+  into the message text is a WARNING.
+</code></pre></div></div>
+
+<p><strong>When a plan needs a review.</strong> Besides the general signs of a non-trivial task (DB schema, payments, access rights), a project has its own risky areas:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># Plan review is needed if</span>
+<span class="p">
+-</span> shared code that affects all sites changes;
+<span class="p">-</span> the task is about refunds of money.
+</code></pre></div></div>
+
+<p><strong>Tests and reminders.</strong> Environment specifics that are not worth duplicating in the test documentation, and what the developer has to do by hand after the MR:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># Test writer</span>
+<span class="p">
+-</span> Run Functional and ExistingSite only if the task touches them or <span class="sb">`SIMPLETEST_BASE_URL`</span>
+  is configured.
+</code></pre></div></div>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># After MR</span>
+<span class="p">
+-</span> If the task changes checkout pages, remind to run the payment scenarios on the test
+  environment.
+</code></pre></div></div>
+
+<p>Write in these files only what is not in <code class="language-plaintext highlighter-rouge">CLAUDE.md</code> and the documentation: agents read them in full on every run, and every extra line costs tokens.</p>
+
+<h3 id="project-documents">Project documents</h3>
+
+<p>Long documents do not need to be copied into the rules. The <code class="language-plaintext highlighter-rouge">docs</code> key is a “topic → document” map:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nl">"docs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+  </span><span class="nl">"tests"</span><span class="p">:</span><span class="w"> </span><span class="s2">"docs/phpunit-test.md"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"quality"</span><span class="p">:</span><span class="w"> </span><span class="s2">"docs/code-quality.md"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"workflow"</span><span class="p">:</span><span class="w"> </span><span class="s2">"docs/task-workflow.md"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"translations"</span><span class="p">:</span><span class="w"> </span><span class="s2">"docs/translations.md"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"logs"</span><span class="p">:</span><span class="w"> </span><span class="s2">"docs/logs.md"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">tests</code> is read by the test agent, and by the reviewer if the diff contains tests. <code class="language-plaintext highlighter-rouge">quality</code> is for the main agent when the settings have no <code class="language-plaintext highlighter-rouge">quality</code> section and the linters have to be run by hand. <code class="language-plaintext highlighter-rouge">workflow</code> describes the process for tasks and statuses. Custom topics (<code class="language-plaintext highlighter-rouge">translations</code>, <code class="language-plaintext highlighter-rouge">logs</code>) are seen by the planning agent, which pulls them into the plan if the task touches them. Note: only <code class="language-plaintext highlighter-rouge">plan-architect</code> sees custom topics, so a rule the reviewer must check cannot be passed through <code class="language-plaintext highlighter-rouge">docs</code> - that is what <code class="language-plaintext highlighter-rouge">rules.code-reviewer</code> is for.</p>
+
+<h3 id="project-stack-profiles-and-multiple-stacks">Project stack profiles and multiple stacks</h3>
+
+<p>A project often has more than one stack: Drupal on the backend and JS on the frontend. List them all, the main one first, and put the stack rules specific to this project into your own profiles:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"stack"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"drupal"</span><span class="p">,</span><span class="w"> </span><span class="s2">"js"</span><span class="p">],</span><span class="w">
+  </span><span class="nl">"stackProfiles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">".claude/stacks/drupal.md"</span><span class="p">,</span><span class="w"> </span><span class="s2">".claude/stacks/js.md"</span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>A project profile is structured like a plugin profile: General, Plan, Implementation, Review and Tests sections, and each role takes General and its own section:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># Stack profile: Drupal (project)</span>
+
+<span class="gu">## General</span>
+<span class="p">
+-</span> Every site has its own theme in <span class="sb">`web/themes/custom/&lt;site&gt;`</span>; shared templates live in the base theme.
+
+<span class="gu">## Plan</span>
+<span class="p">
+-</span> New entity fields need a post update hook and a <span class="sb">`config/sync`</span> export for every split.
+
+<span class="gu">## Review</span>
+<span class="p">
+-</span> <span class="sb">`\Drupal::service()`</span> in a new class is a WARNING, in old code it is not a finding.
+
+<span class="gu">## Tests</span>
+<span class="p">
+-</span> Base class for Kernel tests: <span class="sb">`Drupal\Tests\my_project\Kernel\ProjectKernelTestBase`</span>.
+</code></pre></div></div>
+
+<p>If a rule is needed not by one project but by every project on this stack, its place is in the plugin: <code class="language-plaintext highlighter-rouge">references/stacks/&lt;stack&gt;.md</code>. A new stack in the plugin is just a new file with the same five sections and its name in the project’s <code class="language-plaintext highlighter-rouge">stack</code>.</p>
+
+<h2 id="safeguards-in-the-skill">Safeguards in the skill</h2>
+
+<p>Some of the rules in our skill appeared after failed runs:</p>
+
+<ul>
+  <li>Never <code class="language-plaintext highlighter-rouge">git add .</code> - the developer may have their own uncommitted files in the working tree, so only the task files are added to the index, by name.</li>
+  <li>Never commit to the parent branch - work always happens in a separate branch.</li>
+  <li>For a task from the tracker, the push and the MR are done right away; the plan has already been approved by then. If the task is described in text, the agent asks separately whether to push the branch, because other people see that action.</li>
+  <li>If the task is in the <code class="language-plaintext highlighter-rouge">Blocked</code> status, the agent does not change it itself but asks.</li>
+  <li>Hooks run the commands from <code class="language-plaintext highlighter-rouge">.claude/taskflow.json</code> without asking, so check this file before working on someone else’s branch.</li>
+</ul>
+
+<p>A skill is code just like the other files of a project. The overall process lives in the plugin, and the project specifics live in <code class="language-plaintext highlighter-rouge">.claude/taskflow.json</code> and the role rule files in its repository. Extend them whenever the agent finds a new way to make a mistake: a rule goes into <code class="language-plaintext highlighter-rouge">rules</code> for the role that made the mistake, and anything that can be checked programmatically goes into <code class="language-plaintext highlighter-rouge">quality.checks</code>.</p>
+
+	</div>
+
+	<div id="disqus_thread" style="margin-top:25px"></div>
+	<script>
+		var disqus_config = function () {
+    		this.page.url = 'https://www.enik.pro/drupal/ai/2026/12/07/agentic-development-skill.html';
+    		this.page.identifier = 'https://www.enik.pro/drupal/ai/2026/12/07/agentic-development-skill.html';
+    	};
+		(function() {
+			var d = document, s = d.createElement('script');
+			s.src = 'https://enik-io.disqus.com/embed.js';
+			s.setAttribute('data-timestamp', +new Date());
+			(d.head || d.body).appendChild(s);
+		})();
+  	</script>
+	<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a></noscript>
+</div>
+
+		</section>
+	</main>
+</body>
+</html>
