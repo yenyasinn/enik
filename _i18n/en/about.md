@@ -15,11 +15,11 @@ Also I regularly participate in Drupal conferences as a speaker:
 * [Drupal Camp Kyiv 2015](/drupal/modules/2018/02/26/avoid-theft-data.html)
 * [Drupal Camp Moscow 2014](/drupal/architecture/2014/12/26/lazy-evaluation.html)
 
-I have acquired the following [certifications](https://certification.acquia.com/user/7902) to prove excellent knowledge of Drupal:
+I have acquired the following [certifications](https://certification.acquia.com/person/certified/evgenii-nikitin) to prove excellent knowledge of Drupal:
 
-![Drupal expert](https://certification.acquia.com/sites/default/files/images/badges/Drupal%20Expert%20%28Drupal%209%29.png)
-![Front End Specialist Drupal 9](https://certification.acquia.com/sites/default/files/images/badges/Front%20End%20Specialist%20%28Drupal%209%29.png)
-![Back End Specialist Drupal 9](https://certification.acquia.com/sites/default/files/images/badges/Back%20End%20Specialist%20%28Drupal%209%29.png)
-![Drupal 9 Developer](https://certification.acquia.com/sites/default/files/images/badges/Developer%20%28Drupal%209%29_0.png)
-![Drupal 8 Developer](https://certification.acquia.com/sites/default/files/images/badges/Developer%20%28Drupal%208%29.png)
-![Drupal 7 Developer](https://certification.acquia.com/sites/default/files/images/badges/Developer%20%28Drupal%207%29.png)
+![Acquia Triple Certified - Drupal 9](https://acquia.widen.net/content/vdyb7qdme9/svg/Acquia-Certification-Badge-Drupal-Expert-Drupal-9-EN.svg)
+![Acquia Certified Developer - Drupal 10](https://acquia.widen.net/content/dptgjq0rfz/svg/Acquia-Certification-Badge-Developer-Drupal-10-EN.svg)
+![Acquia Certified Front End Specialist - Drupal 9](https://acquia.widen.net/content/i2trtusfmg/svg/Acquia-Certification-Badge-Front-End-Specialist-Drupal-9-EN.svg)
+![Acquia Certified Back End Specialist - Drupal 9](https://acquia.widen.net/content/ern20vaoza/svg/Acquia-Certification-Badge-Back-End-Specialist-Drupal-9-EN.svg)
+![Acquia Certified Developer - Drupal 8](https://acquia.widen.net/content/zd9nsgirh0/svg/Acquia-Certification-Badge-Developer-Drupal-8-EN.svg)
+![Acquia Certified Developer - Drupal 7](https://acquia.widen.net/content/iivhr185gt/svg/Acquia-Certification-Badge-Developer-Drupal-7-EN.svg)
